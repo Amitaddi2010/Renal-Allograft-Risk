@@ -1,46 +1,46 @@
 /**
  * RAMRT // PGIMER Renal Allograft Risk Terminal
  * Core Application Logic & 3D Bioluminescent Visualizations
- * Primary Model: ElasticNet Logistic Regression (Tier 3 Multimodal, N = 443)
+ * Primary Model: ElasticNet Logistic Regression (Tier 3 Multimodal, N = 771)
  */
 
-// Cohort Standardization Parameters (Derived strictly from Tier 3 Multimodal Cohort, N = 443)
+// Cohort Standardization Parameters (Derived strictly from Tier 3 Multimodal Cohort, N = 771)
 const COHORT_STATS = {
-    donorAge: { mean: 46.4086, sd: 9.5739 },
-    totalMM: { mean: 3.1716, sd: 1.7463 },
-    mmA: { mean: 0.9255, sd: 0.6241 },
-    mmB: { mean: 0.9842, sd: 0.6064 },
-    mmDRB1: { mean: 0.8330, sd: 0.6438 },
-    mmDQB1: { mean: 0.7901, sd: 0.5364 },
-    mcsT: { mean: 19.0308, sd: 42.8138 },
-    mcsB: { mean: 71.6557, sd: 67.6920 },
-    totalEplets: { mean: 4.71, sd: 5.18 }
+    donorAge: { mean: 45.9014, sd: 10.5397 },
+    totalMM: { mean: 3.1686, sd: 1.6915 },
+    mmA: { mean: 0.9364, sd: 0.6319 },
+    mmB: { mean: 1.0233, sd: 0.6107 },
+    mmDRB1: { mean: 0.8677, sd: 0.6387 },
+    mmDQB1: { mean: 0.8327, sd: 0.4743 },
+    mcsT: { mean: 19.9108, sd: 40.7903 },
+    mcsB: { mean: 68.8900, sd: 66.7719 },
+    totalEplets: { mean: 28.1997, sd: 25.3528 }
 };
 
-// ElasticNet Standardized Regression Coefficients (Audited Locked 11-Feature Model)
-// Intercept is from .intercept_ on fitted ElasticNet (-2.1944)
+// ElasticNet Standardized Regression Coefficients (Audited 11-Feature Model, N = 771)
+// Intercept is from .intercept_ on fitted ElasticNet (-1.1385)
 const COEFFS = {
-    intercept: -2.1944,
-    donorAge: 0.2773,
-    siblingDonor: -0.8236, // Protective OR = 0.439
-    deceasedDonor: -0.6943,
-    standardInduction: 0.6993,
-    totalMM: -1.6432, // Regularization constraint
-    mmA: 0.4497,  // HLA-A mismatch OR = 1.568
-    mmB: 0.5006,  // HLA-B mismatch OR = 1.650
-    mmDRB1: 0.9327, // Primary Class II risk driver OR = 2.541
-    mmDQB1: 0.3720, // HLA-DQB1 mismatch OR = 1.451
-    mcsT: 0.3542, // Flow crossmatch T-cell shift OR = 1.425
-    mcsB: 0.1093  // Flow crossmatch B-cell shift OR = 1.116
+    intercept: -1.1385,
+    donorAge: 0.1789,
+    siblingDonor: -0.0949,
+    deceasedDonor: -0.2406,
+    standardInduction: 0.7060,
+    totalMM: -0.5678, // Regularization constraint
+    mmA: -0.0157,
+    mmB: 0.2220,
+    mmDRB1: 0.3716, // Primary Class II risk driver
+    mmDQB1: 0.0365,
+    mcsT: 0.1205, // Flow crossmatch T-cell shift
+    mcsB: 0.0443  // Flow crossmatch B-cell shift
 };
 
-// Validated Quintile Boundaries (Derived from out-of-fold predicted probabilities in oof_predictions.parquet)
-const QUINTILE_BOUNDS = [0.0834, 0.1316, 0.1816, 0.2924];
+// Validated Quintile Boundaries (Derived from out-of-fold predicted probabilities, N = 771)
+const QUINTILE_BOUNDS = [0.2044, 0.2514, 0.3028, 0.3771];
 
 const QUINTILE_DATA = {
     1: {
         title: "Quintile 1 — Very Low Risk",
-        desc: "Observed Rejection in Cohort: 5.6% (5/89) [95% CI: 2.4%–12.5%]",
+        desc: "Observed Rejection in Cohort: 16.8% (26/155) [95% CI: 11.7%–23.4%]",
         recommendations: [
             "<strong>Induction Therapy:</strong> Standard IL-2RA (basiliximab) induction is appropriate; avoid lymphocyte-depleting agents.",
             "<strong>Maintenance Target:</strong> Standard tacrolimus trough (6–8 ng/mL post month 1). Lowest immunological exposure.",
@@ -50,7 +50,7 @@ const QUINTILE_DATA = {
     },
     2: {
         title: "Quintile 2 — Low Risk",
-        desc: "Observed Rejection in Cohort: 10.2% (9/88) [95% CI: 5.5%–18.3%]",
+        desc: "Observed Rejection in Cohort: 21.4% (33/154) [95% CI: 15.7%–28.6%]",
         recommendations: [
             "<strong>Induction Therapy:</strong> Standard basiliximab (IL-2RA) induction.",
             "<strong>Maintenance Target:</strong> Target tacrolimus trough 7–9 ng/mL through month 3, stepping down to 6–8 ng/mL thereafter.",
@@ -60,7 +60,7 @@ const QUINTILE_DATA = {
     },
     3: {
         title: "Quintile 3 — Moderate Risk",
-        desc: "Observed Rejection in Cohort: 20.2% (18/89) [95% CI: 13.2%–29.7%]",
+        desc: "Observed Rejection in Cohort: 29.2% (45/154) [95% CI: 22.6%–36.8%]",
         recommendations: [
             "<strong>Induction Therapy:</strong> Standard basiliximab induction; consider low-dose rATG if donor age > 55 years.",
             "<strong>Maintenance Target:</strong> Maintain strict tacrolimus trough levels between 8–10 ng/mL through month 3.",
@@ -70,7 +70,7 @@ const QUINTILE_DATA = {
     },
     4: {
         title: "Quintile 4 — High Risk",
-        desc: "Observed Rejection in Cohort: 21.6% (19/88) [95% CI: 14.3%–31.3%]",
+        desc: "Observed Rejection in Cohort: 37.7% (58/154) [95% CI: 30.4%–45.5%]",
         recommendations: [
             "<strong>Induction Therapy:</strong> Strongly consider T-cell depleting induction (rATG, 3.0–4.5 mg/kg total dose).",
             "<strong>Maintenance Target:</strong> Target tacrolimus trough 8–11 ng/mL with mycophenolate mofetil 1.5–2.0 g/day.",
@@ -80,7 +80,7 @@ const QUINTILE_DATA = {
     },
     5: {
         title: "Quintile 5 — Extreme Risk",
-        desc: "Observed Rejection in Cohort: 36.0% (32/89) [95% CI: 26.8%–46.3%]",
+        desc: "Observed Rejection in Cohort: 39.6% (61/154) [95% CI: 32.2%–47.5%]",
         recommendations: [
             "<strong>Induction Therapy:</strong> Mandatory intensified T-cell depleting induction with rabbit ATG (4.5–6.0 mg/kg total dose).",
             "<strong>Maintenance Target:</strong> Aggressive triple-drug maintenance with therapeutic drug monitoring to prevent subtherapeutic exposure.",
@@ -571,16 +571,18 @@ function switchCalculatorTab(tabName) {
     const tabNomogram = document.getElementById('calc-tab-nomogram');
     const tabEplet = document.getElementById('calc-tab-eplet');
     const tabScores = document.getElementById('calc-tab-scores');
+    const tabBiostat = document.getElementById('calc-tab-biostat');
     const paneNomogram = document.getElementById('pane-nomogram');
     const paneEplet = document.getElementById('pane-eplet');
     const paneScores = document.getElementById('pane-scores');
+    const paneBiostat = document.getElementById('pane-biostat');
 
     const paneHome = document.getElementById('pane-home');
     const tabHome = document.getElementById('calc-tab-home');
 
     // Deactivate all tabs and hide all panes first
-    [tabNomogram, tabEplet, tabScores, tabHome].forEach(function (b) { if (b) b.classList.remove('active'); });
-    [paneNomogram, paneEplet, paneScores, paneHome].forEach(function (p) { if (p) p.classList.add('hidden-tab'); });
+    [tabNomogram, tabEplet, tabScores, tabBiostat, tabHome].forEach(function (b) { if (b) b.classList.remove('active'); });
+    [paneNomogram, paneEplet, paneScores, paneBiostat, paneHome].forEach(function (p) { if (p) p.classList.add('hidden-tab'); });
 
     if (tabName === 'home') {
         if (tabHome) tabHome.classList.add('active');
@@ -590,7 +592,13 @@ function switchCalculatorTab(tabName) {
         syncNavActive('home');
         return;
     }
-    if (tabName === 'eplet') {
+    if (tabName === 'biostat') {
+        if (tabBiostat) tabBiostat.classList.add('active');
+        if (paneBiostat) paneBiostat.classList.remove('hidden-tab');
+        if (window.BiostatUI) BiostatUI.render();
+        if (window.location.hash !== '#study') window.location.hash = 'study';
+        syncNavActive('biostat');
+    } else if (tabName === 'eplet') {
         if (tabEplet) tabEplet.classList.add('active');
         if (paneEplet) paneEplet.classList.remove('hidden-tab');
         if (window.HLAUI) HLAUI.recalculate();
@@ -614,10 +622,10 @@ function switchCalculatorTab(tabName) {
 
 // Sidebar / nav highlighting follows the open calculator tab
 function syncNavActive(tab) {
-    const map = { 'nav-btn-home': 'home', 'nav-btn-calc': 'nomogram', 'nav-btn-eplet-adv': 'eplet', 'nav-btn-scores': 'scores' };
+    const map = { 'nav-btn-home': 'home', 'nav-btn-calc': 'nomogram', 'nav-btn-eplet-adv': 'eplet', 'nav-btn-scores': 'scores', 'nav-btn-biostat': 'biostat' };
     Object.keys(map).forEach(function (id) { const b = document.getElementById(id); if (b) b.classList.toggle('active', map[id] === tab); });
     const crumb = document.getElementById('module-crumb');
-    if (crumb) crumb.textContent = tab === 'eplet' ? 'HLA & eplets' : (tab === 'nomogram' ? 'Risk calculator' : (tab === 'scores' ? 'HED · AAMS · EMS3D' : 'Home'));
+    if (crumb) crumb.textContent = tab === 'eplet' ? 'HLA & eplets' : (tab === 'nomogram' ? 'Risk calculator' : (tab === 'scores' ? 'HED · AAMS · EMS3D' : (tab === 'biostat' ? 'Living-Donor Study' : 'Home')));
     const landing = document.getElementById('nav-btn-landing');
     if (landing) landing.classList.remove('active');
 }

@@ -78,6 +78,7 @@
             <button type="button" class="nav-link" id="nav-btn-calc" onclick="switchView('calculator'); switchCalculatorTab('nomogram'); closeNav();"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9"/><path d="m12 12 4.5-3"/><circle cx="12" cy="12" r="1.5"/></svg><span>Risk calculator</span></button>
             <button type="button" class="nav-link" id="nav-btn-eplet-adv" onclick="switchView('calculator'); switchCalculatorTab('eplet'); closeNav();"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7z"/><path d="M12 8.5 16 11v4l-4 2-4-2v-4z"/></svg><span>HLA &amp; eplets</span></button>
             <button type="button" class="nav-link" id="nav-btn-scores" onclick="switchView('calculator'); switchCalculatorTab('scores'); closeNav();"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 2c3.9 5.6 3.9 14.4 0 20-3.9-5.6-3.9-14.4 0-20z"/><path d="M3.3 7c6.4 2 12 6.4 14.3 11.6M20.7 7c-6.4 2-12 6.4-14.3 11.6"/></svg><span>HED · AAMS · EMS3D</span></button>
+            <button type="button" class="nav-link" id="nav-btn-biostat" onclick="switchView('calculator'); switchCalculatorTab('biostat'); closeNav();"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg><span>Living-Donor Study</span></button>
             <button type="button" class="nav-link nav-link-secondary" id="nav-btn-landing" onclick="switchView('landing'); closeNav();"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Back to site</span></button>
         </nav>
 
@@ -113,12 +114,13 @@
                 <div class="hero-brand">
                     <span class="hero-brand-dot"></span> RAMRT · PGIMER Immunopathology
                     <span class="active-pill" style="margin-left: 8px;"></span>
-                    <span style="color: var(--ab-aqua, #cbfffc); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">Audited N=443 Cohort</span>
+                    <span style="color: var(--ab-aqua, #cbfffc); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">Living-Donor N=1,713 · Tier-3 N=771</span>
                 </div>
                 <h1 class="hero-3d-title">Donor–recipient immunological assessment.</h1>
-                <p class="hero-3d-sub">HLA mismatch and immunogenic eplet analysis straight from typing, and a one-year rejection-risk estimate built on 443 PGIMER transplant recipients. Everything runs in your browser; no patient data leaves the computer.</p>
+                <p class="hero-3d-sub">HLA mismatch, donor-specific eplet antibodies (DSEA), and rejection-risk stratification built on 1,713 PGIMER living-donor kidney transplants (Tier-3 multimodal N = 771). Everything runs in your browser; no patient data leaves the computer.</p>
                 <div class="hero-actions">
                     <button type="button" class="btn-aurora btn-lg" onclick="switchView('calculator'); switchCalculatorTab('home');"><span>Open dashboard</span><span>↗</span></button>
+                    <button type="button" class="btn-ghost btn-lg hero-ghost" onclick="switchView('calculator'); switchCalculatorTab('biostat');"><span>Living-Donor Study (N=1,713)</span></button>
                     <button type="button" class="btn-ghost btn-lg hero-ghost" onclick="switchView('calculator'); switchCalculatorTab('eplet'); HLAUI.loadExample();"><span>Try the example pair</span></button>
                     <button type="button" class="btn-ghost btn-lg hero-ghost" onclick="scrollToSection('landing-sandbox');"><span>Try live sandbox ↓</span></button>
                 </div>
@@ -142,19 +144,19 @@
                 </div>
                 <div class="landing-metric-ribbon">
                     <div class="metric-card tilt-card">
-                        <div class="metric-card-val">443</div>
-                        <div class="metric-card-lbl">Transplant Recipients</div>
-                        <div class="metric-card-sub">Complete Tier-3 multimodal cohort with adjudicated rejection outcomes.</div>
+                        <div class="metric-card-val">1,713</div>
+                        <div class="metric-card-lbl">Living-Donor Transplants</div>
+                        <div class="metric-card-sub">PGIMER 2016–2026 cohort (361 treated rejections; Tier-3 multimodal N = 771).</div>
                     </div>
                     <div class="metric-card tilt-card">
-                        <div class="metric-card-val">0.693</div>
-                        <div class="metric-card-lbl">Nomogram ROC-AUC</div>
-                        <div class="metric-card-sub">+0.102 over clinical data alone (DeLong p = 0.00074; 6.4× risk gradient).</div>
+                        <div class="metric-card-val">0.663</div>
+                        <div class="metric-card-lbl">Composite Score AUC</div>
+                        <div class="metric-card-sub">Vs 0.474 antigen MM (n = 621); 1000× bootstrap AUC = 0.616 (N = 1,699, HL p = 0.159).</div>
                     </div>
                     <div class="metric-card tilt-card">
-                        <div class="metric-card-val">147</div>
-                        <div class="metric-card-lbl">PGIMER Immunogenic Eplets</div>
-                        <div class="metric-card-sub">71 Class I &amp; 76 Class II cataloged antibody targets (163LG &amp; 130Q dominant).</div>
+                        <div class="metric-card-val">0.493</div>
+                        <div class="metric-card-lbl">Induction ATG Odds Ratio</div>
+                        <div class="metric-card-sub">15.8% vs 27.5% treated rejection (p = 3.31×10⁻⁹); graft loss OR = 0.274.</div>
                     </div>
                     <div class="metric-card tilt-card">
                         <div class="metric-card-val">100%</div>
@@ -321,10 +323,17 @@
                             <tbody>
                                 <tr>
                                     <td><strong>Obj 1a</strong></td>
-                                    <td>Allele-level HLA Mismatches</td>
-                                    <td>N = 619 / 577</td>
-                                    <td><span class="status-tag tag-null">Tested / Null</span></td>
-                                    <td>DRB1 nominal p = 0.0463 fails Bonferroni/FDR correction (p/q = 0.278). Total mismatch non-significant.</td>
+                                    <td>Allele/Antigen HLA Mismatches</td>
+                                    <td>N = 965 / 884 Living-Donor</td>
+                                    <td><span class="status-tag tag-null">Tested / Null (FDR)</span></td>
+                                    <td>Mismatched donor HLA-B*18 (40.7%, OR = 2.70, p = 0.0156) &amp; DRB1*10 (OR = 0.33, p = 0.0274) top-ranked; none survive FDR (q &gt; 0.38).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DSEA / Drugs</strong></td>
+                                    <td>Donor-Specific Eplets &amp; Induction ATG</td>
+                                    <td>N = 218 DSEA / N = 1,713</td>
+                                    <td><span class="status-tag tag-confirmed">Confirmed (ATG)</span></td>
+                                    <td>122/218 (56.0%) True DSEA (FCXM sens 81.8%, &kappa; = 0.049). Induction ATG halves rejection (15.8% vs 27.5%, OR = 0.493, p = 3.31&times;10⁻⁹).</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Obj 1b/1c</strong></td>
@@ -363,17 +372,17 @@
                                 </tr>
                                 <tr>
                                     <td><strong>Obj 3</strong></td>
-                                    <td>Class I/II Eplet Repertoire</td>
-                                    <td>N = 1,435 Eplets</td>
-                                    <td><span class="status-tag tag-confirmed">Cataloged</span></td>
-                                    <td>Identified 71 Class I &amp; 76 Class II PGIMER immunogenic eplets (163LG &amp; 130Q dominant targets).</td>
+                                    <td>Molecular Mismatch &amp; Eplets</td>
+                                    <td>N = 638 MolMM</td>
+                                    <td><span class="status-tag tag-confirmed">Confirmed (Class II)</span></td>
+                                    <td>Class II Eplet MM (AUC = 0.529, 95% CI 0.473–0.584) outperforms ABDR antigen MM (0.483; DeLong p = 0.0363).</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Obj 4</strong></td>
-                                    <td>Multimodal Risk Nomogram</td>
-                                    <td>N = 443 Complete</td>
+                                    <td>Multimodal &amp; Composite Point Score</td>
+                                    <td>N = 771 / N = 1,699</td>
                                     <td><span class="status-tag tag-confirmed">Confirmed</span></td>
-                                    <td>ROC-AUC 0.6926 (+0.1018 over clinical alone, DeLong p = 0.00074). 6.4× monotonic gradient (5.6% → 36.0%).</td>
+                                    <td>Tier-3 ElasticNet AUC = 0.620; 6-factor Point Score 14.2% &rarr; 32.6% (1000&times; boot AUC = 0.616, HL p = 0.159; 0.663 vs 0.474 on n = 621).</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -501,7 +510,7 @@
                 <div class="topbar-actions">
                     <div class="dash-meta-badge">
                         <span class="active-pill"></span>
-                        <span>Risk model trained on 443 PGIMER transplant recipients</span>
+                        <span>Risk model trained on 771 PGIMER transplant recipients</span>
                     </div>
                     <div id="ui-scale-switch"></div>
                     <div id="theme-switch"></div>
@@ -529,6 +538,10 @@
                 <button type="button" class="calc-tab-btn" id="calc-tab-scores" onclick="switchCalculatorTab('scores')">
                     <span>3 · HLA divergence &amp; immunogenicity</span>
                     <span class="tab-badge-advisory">HED · AAMS · EMS3D</span>
+                </button>
+                <button type="button" class="calc-tab-btn" id="calc-tab-biostat" onclick="switchCalculatorTab('biostat')">
+                    <span>4 · Living-Donor Study (N=1,713)</span>
+                    <span class="tab-badge-advisory">DSEA · Point Score · Figures</span>
                 </button>
             </div>
 
@@ -605,10 +618,17 @@
                             <tbody>
                                 <tr>
                                     <td><strong>Obj 1a</strong></td>
-                                    <td>Allele-level HLA Mismatches</td>
-                                    <td>N = 619 / 577</td>
-                                    <td><span class="status-tag tag-null">Tested / Null</span></td>
-                                    <td>DRB1 nominal p = 0.0463 fails Bonferroni/FDR correction (p/q = 0.278). Total mismatch non-significant.</td>
+                                    <td>Allele/Antigen HLA Mismatches</td>
+                                    <td>N = 965 / 884 Living-Donor</td>
+                                    <td><span class="status-tag tag-null">Tested / Null (FDR)</span></td>
+                                    <td>Mismatched donor HLA-B*18 (40.7%, OR = 2.70, p = 0.0156) &amp; DRB1*10 (OR = 0.33, p = 0.0274) top-ranked; none survive FDR (q &gt; 0.38).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DSEA / Drugs</strong></td>
+                                    <td>Donor-Specific Eplets &amp; Induction ATG</td>
+                                    <td>N = 218 DSEA / N = 1,713</td>
+                                    <td><span class="status-tag tag-confirmed">Confirmed (ATG)</span></td>
+                                    <td>122/218 (56.0%) True DSEA (FCXM sens 81.8%, &kappa; = 0.049). Induction ATG halves rejection (15.8% vs 27.5%, OR = 0.493, p = 3.31&times;10⁻⁹).</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Obj 1b/1c</strong></td>
@@ -974,33 +994,33 @@
                             <tbody>
                                 <tr id="row-q1">
                                     <td><span class="stratum-bullet"></span>Q1 Very Low</td>
-                                    <td>&lt; 8.3%</td>
-                                    <td>5.6% (5/89)<br><small class="ux-muted">2.4% – 12.5%</small></td>
+                                    <td>&lt; 20.4%</td>
+                                    <td>16.8% (26/155)<br><small class="ux-muted">11.7% – 23.4%</small></td>
                                     <td>1.0× (Baseline)</td>
                                 </tr>
                                 <tr id="row-q2">
                                     <td><span class="stratum-bullet"></span>Q2 Low</td>
-                                    <td>8.3% – 13.2%</td>
-                                    <td>10.2% (9/88)<br><small class="ux-muted">5.5% – 18.3%</small></td>
-                                    <td>1.8× Risk</td>
+                                    <td>20.4% – 25.1%</td>
+                                    <td>21.4% (33/154)<br><small class="ux-muted">15.7% – 28.6%</small></td>
+                                    <td>1.3× Risk</td>
                                 </tr>
                                 <tr id="row-q3" class="active-stratum">
                                     <td><span class="active-pill"></span><strong>Q3 Moderate</strong></td>
-                                    <td>13.2% – 18.2%</td>
-                                    <td><strong>20.2% (18/89)</strong><br><small class="ux-muted">13.2% – 29.7%</small></td>
-                                    <td>3.6× Risk</td>
+                                    <td>25.1% – 30.3%</td>
+                                    <td><strong>29.2% (45/154)</strong><br><small class="ux-muted">22.6% – 36.8%</small></td>
+                                    <td>1.7× Risk</td>
                                 </tr>
                                 <tr id="row-q4">
                                     <td><span class="stratum-bullet"></span>Q4 High</td>
-                                    <td>18.2% – 29.2%</td>
-                                    <td>21.6% (19/88)<br><small class="ux-muted">14.3% – 31.3%</small></td>
-                                    <td>3.9× Risk</td>
+                                    <td>30.3% – 37.7%</td>
+                                    <td>37.7% (58/154)<br><small class="ux-muted">30.4% – 45.5%</small></td>
+                                    <td>2.2× Risk</td>
                                 </tr>
                                 <tr id="row-q5">
                                     <td><span class="stratum-bullet"></span>Q5 Extreme</td>
-                                    <td>&gt; 29.2%</td>
-                                    <td>36.0% (32/89)<br><small class="ux-muted">26.8% – 46.3%</small></td>
-                                    <td>6.4× Risk</td>
+                                    <td>&gt; 37.7%</td>
+                                    <td>39.6% (61/154)<br><small class="ux-muted">32.2% – 47.5%</small></td>
+                                    <td>2.4× Risk</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1477,6 +1497,11 @@
                 </details>
             </div><!-- /#pane-scores -->
 
+            <!-- LIVING-DONOR STUDY & COMPOSITE POINT SCORE -->
+            <div id="pane-biostat" class="calc-tab-pane hidden-tab">
+                <div id="biostat-root"></div>
+            </div><!-- /#pane-biostat -->
+
             <!-- Quick Navigation & Keyboard Shortcut Strip -->
             <div class="kbd-shortcut-strip">
                 <span style="color: var(--ab-aqua, #cbfffc); font-weight: 500;">Keyboard Shortcuts:</span>
@@ -1506,9 +1531,13 @@
     <script src="hla_scores.js?v=20260917"></script>
     <script src="hla_scores_ui.js?v=20260917"></script>
     <script src="dashboard_home.js?v=20260914"></script>
+    <script src="biostat_data.js?v=20261201"></script>
+    <script src="biostat_ui.js?v=20261201"></script>
     <script src="dna_hero.js?v=20260912b"></script>
     <script src="app.js?v=20260917"></script>
     <script src="motion.js?v=20260917"></script>
     <script src="cinema.js?v=20260914d"></script>
+    <!-- PIRCHE-II live integration: auto-fetches score via local proxy (pirche_proxy.py) -->
+    <script src="pirche_live.js?v=20261130"></script>
 </body>
 </html>
